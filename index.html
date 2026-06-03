@@ -1,0 +1,889 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nexus AI — Learning Platform</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@300;400;500&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#080810;
+  --s1:#0f0f1e;
+  --s2:#161628;
+  --s3:#1e1e38;
+  --s4:#26263f;
+  --border:rgba(255,255,255,0.06);
+  --border2:rgba(255,255,255,0.12);
+  --border3:rgba(255,255,255,0.2);
+  --ink:#f0f2ff;
+  --ink2:#a8adc8;
+  --ink3:#5c6080;
+  --ink4:#383c58;
+  --accent:#6f5fff;
+  --accent2:#5548d9;
+  --accent3:#4437b8;
+  --glow:rgba(111,95,255,0.15);
+  --glow2:rgba(111,95,255,0.08);
+  --ok:#00c98d;
+  --ok-s:rgba(0,201,141,0.1);
+  --ok-b:rgba(0,201,141,0.25);
+  --er:#ff4f6e;
+  --er-s:rgba(255,79,110,0.1);
+  --er-b:rgba(255,79,110,0.25);
+  --warn:#ffb444;
+  --ff:'DM Sans',sans-serif;
+  --fm:'DM Mono',monospace;
+  --fd:'Syne',sans-serif;
+}
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--ff);
+  background:var(--bg);
+  color:var(--ink);
+  min-height:100vh;
+  line-height:1.65;
+  overflow-x:hidden;
+}
+body::before{
+  content:'';
+  position:fixed;inset:0;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events:none;z-index:0;opacity:.4;
+}
+body::after{
+  content:'';
+  position:fixed;
+  width:600px;height:600px;
+  top:-200px;left:-200px;
+  background:radial-gradient(circle,rgba(111,95,255,0.06) 0%,transparent 70%);
+  pointer-events:none;z-index:0;
+}
+.page{
+  max-width:740px;margin:0 auto;
+  padding:4rem 1.5rem 6rem;
+  position:relative;z-index:1;
+}
+/* HEADER */
+.hdr{margin-bottom:4rem;position:relative}
+.hdr-top{display:flex;align-items:center;gap:16px;margin-bottom:1.5rem}
+.logo-mark{
+  width:44px;height:44px;border-radius:12px;
+  background:var(--accent);
+  display:grid;place-items:center;
+  flex-shrink:0;position:relative;overflow:hidden;
+}
+.logo-mark::after{
+  content:'';position:absolute;
+  width:60px;height:60px;
+  background:rgba(255,255,255,0.1);
+  border-radius:50%;top:-20px;right:-20px;
+}
+.logo-mark svg{width:22px;height:22px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;position:relative}
+.brand{font-family:var(--fd);font-size:1.6rem;font-weight:800;letter-spacing:4px;color:var(--ink)}
+.brand em{color:var(--accent);font-style:normal}
+.hdr-desc{font-size:.83rem;color:var(--ink3);line-height:1.7;max-width:460px;font-weight:300}
+.scan-line{position:absolute;top:50%;right:0;width:200px;height:1px;background:linear-gradient(to right,transparent,var(--border2))}
+/* CARD */
+.card{
+  background:var(--s1);border:1px solid var(--border);
+  border-radius:20px;padding:1.75rem;margin-bottom:.75rem;
+  position:relative;transition:border-color .3s;
+}
+.card:focus-within{border-color:rgba(111,95,255,.3)}
+.card-corner{
+  position:absolute;top:12px;right:12px;
+  width:8px;height:8px;
+  border-top:1px solid var(--border2);border-right:1px solid var(--border2);
+  border-radius:0 4px 0 0;
+}
+/* INPUT */
+.input-row{display:flex;align-items:center;gap:8px;margin-bottom:.8rem}
+.pulse-dot{
+  width:7px;height:7px;border-radius:50%;
+  background:var(--accent);flex-shrink:0;
+  animation:heartbeat 2.5s ease-in-out infinite;
+}
+@keyframes heartbeat{0%,100%{transform:scale(1);opacity:.5}50%{transform:scale(1.4);opacity:1}}
+.input-lbl{font-family:var(--fm);font-size:.62rem;letter-spacing:3px;color:var(--ink3);text-transform:uppercase}
+textarea{
+  width:100%;height:148px;resize:vertical;min-height:80px;
+  background:var(--s2);border:1px solid var(--border);
+  border-radius:12px;padding:13px 15px;
+  font-family:var(--ff);font-size:.9rem;font-weight:300;
+  color:var(--ink);line-height:1.65;outline:none;
+  transition:border-color .25s,background .25s,box-shadow .25s;
+}
+textarea:focus{border-color:rgba(111,95,255,.4);background:var(--s3);box-shadow:0 0 0 3px rgba(111,95,255,.06)}
+textarea::placeholder{color:var(--ink4)}
+.char-row{display:flex;justify-content:space-between;align-items:center;margin-top:.4rem}
+.char-count{font-family:var(--fm);font-size:.65rem;color:var(--ink4);transition:color .25s}
+.char-count.ready{color:var(--ok)}
+.char-count.close{color:var(--warn)}
+.char-hint{font-size:.7rem;color:var(--ink4);font-weight:300}
+/* MODE */
+.mode-label{font-family:var(--fm);font-size:.6rem;letter-spacing:3px;color:var(--ink3);margin:1.25rem 0 .65rem;text-transform:uppercase}
+.mode-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:1rem}
+.mode-card{
+  padding:1rem 1.1rem;border:1px solid var(--border);
+  border-radius:14px;background:var(--s2);
+  cursor:pointer;transition:all .22s cubic-bezier(.4,0,.2,1);
+  text-align:left;position:relative;overflow:hidden;
+}
+.mode-card::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,var(--accent),transparent);opacity:0;transition:opacity .22s}
+.mode-card:hover{border-color:var(--border2);background:var(--s3)}
+.mode-card:hover::before{opacity:.04}
+.mode-card.on{border-color:rgba(111,95,255,.4);background:rgba(111,95,255,.08)}
+.mode-card.on::before{opacity:.06}
+.mode-ico{width:30px;height:30px;border-radius:8px;background:var(--s3);display:grid;place-items:center;margin-bottom:.6rem;transition:background .22s}
+.mode-card.on .mode-ico{background:rgba(111,95,255,.2)}
+.mode-ico svg{width:15px;height:15px;stroke:var(--ink3);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:stroke .22s}
+.mode-card.on .mode-ico svg{stroke:var(--accent)}
+.mode-name{font-family:var(--fm);font-size:.65rem;font-weight:500;letter-spacing:2px;color:var(--ink2);margin-bottom:.2rem;transition:color .22s;text-transform:uppercase}
+.mode-card.on .mode-name{color:var(--accent)}
+.mode-sub{font-size:.73rem;color:var(--ink3);font-weight:300}
+/* CONFIG */
+.cfg{display:none;margin-top:.2rem}
+.range-hdr{display:flex;justify-content:space-between;align-items:center;margin-bottom:.55rem}
+.range-lbl{font-size:.8rem;color:var(--ink2)}
+.range-val{font-family:var(--fm);font-size:.82rem;font-weight:500;color:#fff;background:var(--accent);padding:2px 11px;border-radius:20px;min-width:36px;text-align:center}
+input[type=range]{width:100%;height:3px;appearance:none;background:var(--s3);border-radius:2px;outline:none;cursor:pointer}
+input[type=range]::-webkit-slider-thumb{appearance:none;width:17px;height:17px;background:var(--accent);border-radius:50%;cursor:pointer;transition:transform .15s,box-shadow .15s;box-shadow:0 0 0 3px transparent}
+input[type=range]::-webkit-slider-thumb:hover{transform:scale(1.25);box-shadow:0 0 0 5px var(--glow)}
+/* ERROR */
+.err-box{background:var(--er-s);border:1px solid var(--er-b);color:var(--er);border-radius:10px;padding:.65rem .9rem;font-size:.8rem;margin-top:.75rem;display:none;animation:fadeup .2s}
+/* BUTTON */
+.gen-btn{
+  width:100%;padding:.88rem;margin-top:.9rem;
+  background:var(--accent);border:none;color:#fff;
+  font-family:var(--fm);font-size:.68rem;letter-spacing:3px;font-weight:500;
+  border-radius:50px;cursor:pointer;position:relative;overflow:hidden;
+  transition:all .25s cubic-bezier(.4,0,.2,1);text-transform:uppercase;
+}
+.gen-btn::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,.1),transparent);opacity:0;transition:opacity .2s}
+.gen-btn:hover:not(:disabled){background:var(--accent2);transform:translateY(-2px);box-shadow:0 12px 32px rgba(111,95,255,.35)}
+.gen-btn:hover:not(:disabled)::before{opacity:1}
+.gen-btn:active:not(:disabled){transform:translateY(0) scale(.99)}
+.gen-btn:disabled{opacity:.25;cursor:not-allowed}
+/* SECTION HEADER */
+.sec-hdr{display:flex;align-items:center;gap:12px;margin-bottom:1.5rem}
+.sec-pill{font-family:var(--fm);font-size:.58rem;letter-spacing:3px;text-transform:uppercase;color:var(--accent);background:var(--glow2);border:1px solid rgba(111,95,255,.2);padding:4px 12px;border-radius:20px;white-space:nowrap}
+.sec-rule{flex:1;height:1px;background:var(--border)}
+/* FLASHCARD */
+.fc-scene{width:100%;height:250px;perspective:1400px;cursor:pointer;margin-bottom:1rem;-webkit-tap-highlight-color:transparent}
+.fc-body{width:100%;height:100%;position:relative;transform-style:preserve-3d;transition:transform .55s cubic-bezier(.4,0,.2,1);will-change:transform}
+.fc-body.flipped{transform:rotateY(180deg)}
+.fc-face{
+  position:absolute;inset:0;border-radius:16px;
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  padding:2.25rem 2rem;text-align:center;
+  -webkit-backface-visibility:hidden;backface-visibility:hidden;
+  transform:translateZ(0);border:1px solid var(--border);
+}
+.fc-front{background:var(--s1);background-image:radial-gradient(ellipse 80% 60% at 50% 0%,rgba(111,95,255,.05) 0%,transparent 70%)}
+.fc-back{background:var(--s2);transform:rotateY(180deg) translateZ(0);border-color:rgba(111,95,255,.2)}
+.fc-chip{font-family:var(--fm);font-size:.55rem;letter-spacing:3px;padding:3px 10px;border-radius:20px;margin-bottom:.9rem;text-transform:uppercase}
+.fc-chip.q{color:var(--ink3);background:var(--s3);border:1px solid var(--border)}
+.fc-chip.a{color:var(--accent);background:var(--glow2);border:1px solid rgba(111,95,255,.2)}
+.fc-text{font-size:.98rem;font-weight:400;color:var(--ink);line-height:1.7;max-width:500px;white-space:pre-wrap}
+.fc-hint-line{position:absolute;bottom:1.1rem;display:flex;align-items:center;gap:6px;font-family:var(--fm);font-size:.58rem;letter-spacing:2px;color:var(--ink4);text-transform:uppercase}
+.blink{animation:blink 1.8s ease-in-out infinite}
+@keyframes blink{0%,100%{opacity:.25}50%{opacity:.8}}
+/* PROGRESS */
+.prog-wrap{margin-bottom:1rem}
+.prog-top{display:flex;justify-content:space-between;margin-bottom:.45rem}
+.prog-lbl{font-family:var(--fm);font-size:.62rem;letter-spacing:2px;color:var(--ink3)}
+.prog-pct{font-family:var(--fm);font-size:.62rem;color:var(--accent)}
+.prog-track{height:2px;background:var(--s3);border-radius:2px;overflow:hidden}
+.prog-fill{height:100%;background:var(--accent);border-radius:2px;transition:width .5s cubic-bezier(.4,0,.2,1)}
+/* NAV */
+.nav-row{display:flex;align-items:center;gap:10px}
+.nav-ctr{flex:1;text-align:center;font-family:var(--fm);font-size:.65rem;letter-spacing:2px;color:var(--ink3)}
+.nav-btn{width:42px;height:42px;border-radius:50%;border:1px solid var(--border);background:var(--s1);color:var(--ink2);font-size:.95rem;cursor:pointer;display:grid;place-items:center;transition:all .2s;font-family:var(--fm)}
+.nav-btn:hover:not(:disabled){border-color:rgba(111,95,255,.4);color:var(--accent);background:var(--glow2)}
+.nav-btn:disabled{opacity:.15;cursor:default}
+/* QUIZ */
+.quiz-item{background:var(--s1);border:1px solid var(--border);border-radius:16px;padding:1.25rem 1.4rem;margin-bottom:10px;animation:fadeup .35s cubic-bezier(.4,0,.2,1) both}
+@keyframes fadeup{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+.q-num{font-family:var(--fm);font-size:.58rem;letter-spacing:2px;color:var(--ink3);margin-bottom:.6rem;text-transform:uppercase}
+.q-text{font-size:.92rem;font-weight:400;line-height:1.7;margin-bottom:.9rem;color:var(--ink);white-space:pre-wrap}
+.q-opts{display:flex;flex-direction:column;gap:6px}
+.q-opt{padding:.72rem 1rem;border-radius:10px;border:1px solid var(--border);background:var(--s2);color:var(--ink2);font-size:.87rem;line-height:1.5;text-align:left;cursor:pointer;width:100%;font-family:var(--ff);font-weight:300;transition:border-color .17s,background .17s,transform .17s,color .17s}
+.q-opt:hover:not([disabled]){border-color:var(--border2);background:var(--s3);color:var(--ink);transform:translateX(5px)}
+.q-opt.correct{border-color:var(--ok-b);background:var(--ok-s);color:var(--ok);cursor:default;transform:none}
+.q-opt.wrong{border-color:var(--er-b);background:var(--er-s);color:var(--er);cursor:default;transform:none}
+.q-opt[disabled]:not(.correct):not(.wrong){cursor:default;transform:none!important;opacity:.4}
+.submit-area{text-align:center;margin-top:1.5rem}
+.submit-btn{padding:.8rem 2.25rem;background:var(--accent);border:none;color:#fff;font-family:var(--fm);font-size:.65rem;letter-spacing:3px;font-weight:500;border-radius:50px;cursor:pointer;text-transform:uppercase;transition:all .25s cubic-bezier(.4,0,.2,1)}
+.submit-btn:hover{background:var(--accent2);transform:translateY(-2px);box-shadow:0 10px 28px rgba(111,95,255,.3)}
+.submit-btn:active{transform:translateY(0)}
+/* SUMMARY */
+.sum-card{background:var(--s1);border:1px solid var(--border);border-radius:20px;padding:2.75rem 2rem;text-align:center;animation:fadeup .4s;position:relative;overflow:hidden}
+.sum-card::before{content:'';position:absolute;width:400px;height:400px;top:-200px;left:50%;transform:translateX(-50%);background:radial-gradient(circle,rgba(111,95,255,.08) 0%,transparent 70%);pointer-events:none}
+.sum-ring{width:110px;height:110px;border-radius:50%;border:2px solid var(--border2);display:grid;place-items:center;margin:0 auto 1.25rem;position:relative}
+.sum-pct{font-family:var(--fd);font-size:2rem;font-weight:800;color:var(--accent);line-height:1}
+.sum-pct-sub{font-family:var(--fm);font-size:.55rem;letter-spacing:2px;color:var(--ink3);text-transform:uppercase}
+.sum-head{font-family:var(--fm);font-size:.58rem;letter-spacing:4px;color:var(--ink3);margin-bottom:1.75rem;text-transform:uppercase}
+.sum-stats{display:flex;justify-content:center;gap:0;margin-bottom:1.5rem}
+.sstat{padding:1rem 2rem;border-left:1px solid var(--border)}
+.sstat:first-child{border-left:none}
+.snum{font-family:var(--fd);font-size:1.6rem;font-weight:800;line-height:1;margin-bottom:.2rem}
+.snum.g{color:var(--ok)}.snum.r{color:var(--er)}.snum.m{color:var(--ink3)}
+.slbl{font-family:var(--fm);font-size:.6rem;letter-spacing:2px;color:var(--ink3)}
+.sum-grade{font-size:.8rem;color:var(--ink2);font-weight:300;padding:.6rem 1.25rem;border-radius:8px;background:var(--s2);border:1px solid var(--border);display:inline-block;margin-bottom:1.75rem}
+.sum-btns{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.sbtn{padding:.7rem 1.4rem;border-radius:50px;font-family:var(--fm);font-size:.62rem;letter-spacing:2px;font-weight:500;text-transform:uppercase;cursor:pointer;transition:all .2s;border:1px solid var(--border2);background:var(--s2);color:var(--ink2)}
+.sbtn:hover{background:var(--s3);border-color:rgba(111,95,255,.3);color:var(--ink)}
+.sbtn.pri{background:var(--accent);border-color:var(--accent);color:#fff}
+.sbtn.pri:hover{background:var(--accent2);border-color:var(--accent2);box-shadow:0 6px 20px rgba(111,95,255,.3)}
+footer{text-align:center;padding-top:5rem;font-family:var(--fm);font-size:.55rem;color:var(--ink4);letter-spacing:3px;text-transform:uppercase}
+</style>
+</head>
+<body>
+<div class="page">
+
+<header class="hdr">
+  <div class="hdr-top">
+    <div class="logo-mark">
+      <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+    </div>
+    <div class="brand">NEX<em>US</em></div>
+  </div>
+  <div class="hdr-desc">Paste your notes or study text — flashcards and quizzes are generated automatically. Japanese and English supported.</div>
+  <div class="scan-line"></div>
+</header>
+
+<div class="card">
+  <div class="card-corner"></div>
+  <div class="input-row">
+    <div class="pulse-dot"></div>
+    <div class="input-lbl">Study Material</div>
+  </div>
+  <textarea id="nx-input"
+    placeholder="Paste your notes here... (min. 30 characters)&#10;&#10;Example: Photosynthesis is the process by which plants use sunlight to synthesize nutrients from carbon dioxide and water. The light-dependent reactions occur in the thylakoid membrane, while the Calvin cycle takes place in the stroma."
+    oninput="onTextInput(this)"></textarea>
+  <div class="char-row">
+    <div class="char-count" id="char-count">0 chars</div>
+    <div class="char-hint">30 characters minimum</div>
+  </div>
+
+  <div class="mode-label">Mode</div>
+  <div class="mode-grid">
+    <button class="mode-card" id="m-flash" onclick="setMode('flash')">
+      <div class="mode-ico">
+        <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+      </div>
+      <div class="mode-name">Flashcards</div>
+      <div class="mode-sub">Active recall training</div>
+    </button>
+    <button class="mode-card" id="m-quiz" onclick="setMode('quiz')">
+      <div class="mode-ico">
+        <svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>
+      </div>
+      <div class="mode-name">Quiz Mode</div>
+      <div class="mode-sub">4-choice comprehension test</div>
+    </button>
+  </div>
+
+  <div class="cfg" id="nx-cfg">
+    <div class="range-hdr">
+      <span class="range-lbl">Number of questions</span>
+      <span class="range-val" id="nx-qval">5</span>
+    </div>
+    <input type="range" min="3" max="12" value="5" step="1" id="nx-slider"
+      oninput="document.getElementById('nx-qval').textContent=this.value">
+    <div class="err-box" id="nx-err"></div>
+    <button class="gen-btn" id="nx-gen" onclick="generate()">&#9658; Initialize Sequence</button>
+  </div>
+</div>
+
+<div id="nx-out"></div>
+
+<footer>Nexus AI &nbsp;&mdash;&nbsp; Core V4 &nbsp;&mdash;&nbsp; 2026</footer>
+</div>
+
+<script>
+// ─────────────────────────────────────────
+//  STATE
+// ─────────────────────────────────────────
+const S = {
+  mode: '',
+  pairs: [],
+  idx: 0,
+  score: { ok: 0, bad: 0 },
+  wrong: [],
+  answered: new Set()
+};
+
+// ─────────────────────────────────────────
+//  LANGUAGE DETECTION
+//  Returns 'ja' if text is predominantly Japanese, else 'en'
+// ─────────────────────────────────────────
+function detectLang(text) {
+  const jaChars = (text.match(/[\u3040-\u9fff]/g) || []).length;
+  const totalChars = text.replace(/\s/g, '').length;
+  return (totalChars > 0 && jaChars / totalChars > 0.1) ? 'ja' : 'en';
+}
+
+// ─────────────────────────────────────────
+//  UI HELPERS
+// ─────────────────────────────────────────
+function onTextInput(el) {
+  const n = el.value.length;
+  const el2 = document.getElementById('char-count');
+  el2.textContent = n + ' chars';
+  el2.className = 'char-count ' + (n >= 30 ? 'ready' : n > 15 ? 'close' : '');
+}
+
+function setMode(m) {
+  S.mode = m;
+  ['flash', 'quiz'].forEach(x =>
+    document.getElementById('m-' + x).classList.toggle('on', x === m)
+  );
+  document.getElementById('nx-cfg').style.display = 'block';
+  hideErr();
+}
+
+function showErr(msg) {
+  const e = document.getElementById('nx-err');
+  e.textContent = msg;
+  e.style.display = 'block';
+}
+
+function hideErr() {
+  document.getElementById('nx-err').style.display = 'none';
+}
+
+function cel(tag, cls, txt) {
+  const n = document.createElement(tag);
+  if (cls) n.className = cls;
+  if (txt != null) n.textContent = txt;
+  return n;
+}
+
+function shuffle(a) {
+  const r = [...a];
+  for (let i = r.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [r[i], r[j]] = [r[j], r[i]];
+  }
+  return r;
+}
+
+// ─────────────────────────────────────────
+//  NLP ENGINE
+// ─────────────────────────────────────────
+
+// Split text into sentences. Handles Japanese (。！？) and English (. ! ?)
+function splitSentences(text) {
+  const lines = text.split(/\n+/).map(l => l.trim()).filter(Boolean);
+  const sents = [];
+  for (const line of lines) {
+    const parts = line
+      .split(/(?<=[。！？.!?])/)
+      .map(s => s.trim())
+      .filter(s => s.length > 8);
+    sents.push(...parts);
+  }
+  return sents;
+}
+
+// ── EXTRACTOR: Definition ──
+// Handles: "A is B", "A means B", "A refers to B", "AはBである", "AとはB"
+function extractDefinition(sent, lang) {
+  const jaPatterns = [
+    /^(.{2,40}?)(?:とは|は)、?(.{5,}?)(?:である|です|だ|という|といいます|を指します|のことです|を意味します)(?:[。．]?)$/,
+    /^(.{5,})(?:を|のことを)(.{2,35}?)(?:という|と呼ぶ|と呼ばれる)(?:[。．]?)$/,
+  ];
+  const enPatterns = [
+    /^(.{3,50}?)\s+(?:is|are|was|were|means?|refers?\s+to|can\s+be\s+defined\s+as)\s+(.{5,})$/i,
+    /^(.{3,50}?),\s*(?:defined as|known as|also called|or)\s+(.{5,})$/i,
+  ];
+  const patterns = lang === 'ja' ? jaPatterns : enPatterns;
+
+  for (const p of patterns) {
+    const m = sent.match(p);
+    if (!m) continue;
+    const subj = m[1].replace(/^[「『【\[（(]|[」』】\]）)]/g, '').trim();
+    const def  = m[2].replace(/[。．.！!？?]$/, '').trim();
+    if (subj.length >= 2 && subj.length <= 45 && def.length >= 4) {
+      const q = lang === 'ja'
+        ? `「${subj}」とは何ですか？`
+        : `What is "${subj}"?`;
+      return { q, a: def, type: 'definition' };
+    }
+  }
+  return null;
+}
+
+// ── EXTRACTOR: Causal ──
+// Handles: "A によって B", "A causes B", "A leads to B"
+function extractCausal(sent, lang) {
+  const jaPatterns = [
+    /^(.{4,60}?)(?:によって|により|のため[に]?|の結果として?|が原因で)、?(.{5,})$/,
+    /^(.{4,60}?)(?:すると|したため|した結果|によりと)、?(.{5,})$/,
+  ];
+  const enPatterns = [
+    /^(.{5,80}?)\s+(?:because|since|therefore|thus|hence|as a result[,]?)\s+(.{5,})$/i,
+    /^(.{5,80}?)\s+(?:causes?|leads?\s+to|results?\s+in|triggers?|produces?)\s+(.{5,})$/i,
+  ];
+  const patterns = lang === 'ja' ? jaPatterns : enPatterns;
+
+  for (const p of patterns) {
+    const m = sent.match(p);
+    if (!m) continue;
+    const cause  = m[1].trim();
+    const effect = m[2].replace(/[。．.！!？?]$/, '').trim();
+    if (cause.length >= 4 && effect.length >= 4) {
+      const q = lang === 'ja'
+        ? `「${cause}」の結果、何が起こりますか？`
+        : `What results from: "${cause}"?`;
+      return { q, a: effect, type: 'causal' };
+    }
+  }
+  return null;
+}
+
+// ── EXTRACTOR: Enumeration ──
+// Handles: "Aには B、C、D がある", "There are three types: B, C, D"
+function extractEnumeration(sent, lang) {
+  if (lang === 'ja') {
+    const m = sent.match(/^(.{3,40}?)(?:には|には主に|の(?:主な)?(?:種類|要素|特徴|成分|段階|例)は?)、?(.{3,}?(?:、.{2,}){1,})(?:がある|が含まれる|などがある|が挙げられる|があります)(?:[。．]?)$/);
+    if (m) {
+      return {
+        q: `「${m[1].trim()}」に含まれるものを答えてください。`,
+        a: m[2].trim().replace(/[。．]$/, ''),
+        type: 'enumeration'
+      };
+    }
+  } else {
+    const m = sent.match(/There (?:are|were) (.{3,60}?)[,:]\s*(.{5,})$/i);
+    if (m) {
+      return {
+        q: `What are: ${m[1].trim()}?`,
+        a: m[2].replace(/[.!?]$/, '').trim(),
+        type: 'enumeration'
+      };
+    }
+    // "X consists of / is made up of / includes A, B, and C"
+    const m2 = sent.match(/^(.{3,60}?)\s+(?:consists?\s+of|is\s+made\s+up\s+of|includes?|contains?|comprises?)\s+(.{5,})$/i);
+    if (m2) {
+      return {
+        q: `What does "${m2[1].trim()}" consist of?`,
+        a: m2[2].replace(/[.!?]$/, '').trim(),
+        type: 'enumeration'
+      };
+    }
+  }
+  return null;
+}
+
+// ── EXTRACTOR: Comparison ──
+// Handles: "AはBより〜", "AはBと異なり〜", "unlike A, B..."
+function extractComparison(sent, lang) {
+  if (lang === 'ja') {
+    const m = sent.match(/^(.{2,30}?)(?:は)(.{2,30}?)(?:と異なり|とは違い|より|に比べて|に対して)(.{5,})$/);
+    if (!m) return null;
+    const a = m[1].trim(), b = m[2].trim(), diff = m[3].replace(/[。．.！!？?]$/, '').trim();
+    if (a.length < 2 || b.length < 2 || diff.length < 4) return null;
+    return {
+      q: `「${a}」と「${b}」を比較してください。`,
+      a: `${a}は${b}より/と異なり${diff}`,
+      type: 'comparison'
+    };
+  } else {
+    const m = sent.match(/^(?:Unlike|Compared\s+to|In\s+contrast\s+to)\s+(.{2,40}?),\s+(.{5,})$/i);
+    if (!m) return null;
+    const ref = m[1].trim(), desc = m[2].replace(/[.!?]$/, '').trim();
+    return {
+      q: `How does this differ from "${ref}"?`,
+      a: desc,
+      type: 'comparison'
+    };
+  }
+}
+
+// ── EXTRACTOR: Cloze (fill-in-the-blank) ──
+// Identifies the most important term in a sentence and blanks it out.
+function extractCloze(sent, lang) {
+  const candidates = [];
+  const clean = sent.replace(/[「」『』【】（）()]/g, '');
+
+  if (lang === 'ja') {
+    // Katakana runs (loan words / technical terms) — highest priority
+    const kata = /[ァ-ヶー]{3,}/g;
+    // Kanji compounds
+    const kanji = /[一-龯々]{2,}(?:[一-龯々ぁ-んァ-ヶー]*[一-龯々])?/g;
+    // Numbers with units
+    const numU = /\d+(?:\.\d+)?\s*(?:個|本|枚|種|度|℃|km|mg|g|kg|ml|L|nm|年|月|日|%|億|万)/g;
+    let m;
+    while ((m = kata.exec(clean))  !== null) candidates.push({ word: m[0], score: 3 });
+    while ((m = kanji.exec(clean)) !== null) { if (m[0].length >= 2) candidates.push({ word: m[0], score: 2 }); }
+    while ((m = numU.exec(clean))  !== null) candidates.push({ word: m[0].trim(), score: 2 });
+  } else {
+    // Capitalized proper nouns / acronyms
+    const proper = /\b[A-Z][a-zA-Z]{2,}(?:\s+[A-Z][a-zA-Z]+)*\b/g;
+    // Numbers with units
+    const numU = /\b\d+(?:\.\d+)?\s*(?:km|m|cm|mm|kg|g|mg|L|ml|nm|%|degrees?|meters?|miles?|years?|billion|million|trillion)\b/gi;
+    // Quoted terms or italicised-style terms (ALL CAPS)
+    const allcaps = /\b[A-Z]{3,}\b/g;
+    let m;
+    while ((m = proper.exec(clean))  !== null) candidates.push({ word: m[0], score: 3 });
+    while ((m = numU.exec(clean))    !== null) candidates.push({ word: m[0].trim(), score: 2 });
+    while ((m = allcaps.exec(clean)) !== null) candidates.push({ word: m[0], score: 2 });
+  }
+
+  if (!candidates.length) return null;
+
+  // Pick highest-scoring, then longest
+  candidates.sort((a, b) => b.score - a.score || b.word.length - a.word.length);
+  const target = candidates[0];
+
+  const blank = sent.replace(target.word, lang === 'ja' ? '＿＿＿＿' : '________');
+  if (blank === sent) return null;
+
+  const q = lang === 'ja'
+    ? `空欄を埋めてください：\n「${blank}」`
+    : `Fill in the blank:\n"${blank}"`;
+
+  return { q, a: target.word, type: 'cloze' };
+}
+
+// ── MAIN EXTRACTOR ──
+// Runs all extractors in priority order; deduplicates results.
+function extractQA(text, count) {
+  const lang  = detectLang(text);
+  const sents = splitSentences(text);
+  const pairs = [];
+  const usedQ = new Set();
+  const usedA = new Set();
+
+  function tryAdd(pair) {
+    if (!pair) return false;
+    const qk = pair.q.slice(0, 35);
+    const ak = pair.a.slice(0, 25);
+    if (usedQ.has(qk) || usedA.has(ak)) return false;
+    if (pair.q.length < 5 || pair.a.length < 2) return false;
+    usedQ.add(qk);
+    usedA.add(ak);
+    pairs.push({ ...pair, lang });
+    return true;
+  }
+
+  const extractors = [
+    extractDefinition,
+    extractCausal,
+    extractEnumeration,
+    extractComparison,
+    extractCloze,
+  ];
+
+  for (const extractor of extractors) {
+    for (const s of sents) {
+      if (pairs.length >= count * 2) break;
+      tryAdd(extractor(s, lang));
+    }
+  }
+
+  // Fallback: use sentences directly as comprehension questions
+  if (pairs.length < Math.min(count, 3)) {
+    for (const s of sents) {
+      if (pairs.length >= count) break;
+      const ak = s.slice(0, 25);
+      if (usedA.has(ak) || s.length < 15) continue;
+      usedA.add(ak);
+      const snippet = s.length > 90 ? s.slice(0, 90) + '…' : s;
+      const q = lang === 'ja'
+        ? `次の文が述べている内容を答えてください：\n「${snippet}」`
+        : `What does the following sentence describe?\n"${snippet}"`;
+      pairs.push({ q, a: s.replace(/[。．.！!？?]$/, '').trim(), type: 'comprehension', lang });
+    }
+  }
+
+  return shuffle(pairs).slice(0, count);
+}
+
+// ── QUIZ BUILDER ──
+// Attaches 3 distractors to each Q&A pair.
+function buildQuizItems(base) {
+  const lang = base[0]?.lang || 'en';
+
+  return base.map(pair => {
+    const sameType = base.filter(p => p !== pair && p.type === pair.type).map(p => p.a);
+    const diffType = base.filter(p => p !== pair && p.type !== pair.type).map(p => p.a);
+    const pool = shuffle([...new Set([...sameType, ...diffType])].filter(a => a !== pair.a && a.length < 120));
+    const distractors = pool.slice(0, 3);
+
+    const generic = lang === 'ja'
+      ? ['上記のどれでもない', 'テキストには記載なし', '該当する情報なし', '文脈から判断できない']
+      : ['None of the above', 'Not mentioned in the text', 'Cannot be determined', 'Information not provided'];
+
+    let gi = 0;
+    while (distractors.length < 3) {
+      const g = generic[gi++ % generic.length];
+      if (!distractors.includes(g)) distractors.push(g);
+    }
+
+    return {
+      q: pair.q,
+      correct: pair.a,
+      opts: shuffle([pair.a, ...distractors]),
+      type: pair.type,
+      lang
+    };
+  });
+}
+
+// ─────────────────────────────────────────
+//  GENERATE
+// ─────────────────────────────────────────
+function generate() {
+  hideErr();
+  const text  = document.getElementById('nx-input').value.trim();
+  const count = parseInt(document.getElementById('nx-slider').value);
+
+  if (!S.mode)        { showErr('Please select a mode first.'); return; }
+  if (text.length < 30) { showErr('Please enter at least 30 characters of study text.'); return; }
+
+  S.pairs = []; S.idx = 0;
+  S.score = { ok: 0, bad: 0 };
+  S.wrong = []; S.answered = new Set();
+
+  const base = extractQA(text, count);
+  if (!base.length) {
+    showErr('Could not extract questions. Try adding more descriptive sentences with definitions, causes, or key terms.');
+    return;
+  }
+
+  const out = document.getElementById('nx-out');
+  out.innerHTML = '';
+
+  if (S.mode === 'flash') {
+    S.pairs = base;
+    renderFlash(out);
+  } else {
+    S.pairs = buildQuizItems(base);
+    renderQuiz(out, S.pairs);
+  }
+
+  setTimeout(() => out.scrollIntoView({ behavior: 'smooth', block: 'start' }), 80);
+}
+
+// ─────────────────────────────────────────
+//  FLASHCARD RENDERER
+// ─────────────────────────────────────────
+function renderFlash(container) {
+  const wrap = cel('div', 'card');
+
+  const hdr = cel('div', 'sec-hdr');
+  hdr.innerHTML = '<div class="sec-pill">Flash Memory</div><div class="sec-rule"></div>';
+  wrap.appendChild(hdr);
+
+  const prog = cel('div', 'prog-wrap');
+  prog.innerHTML = `
+    <div class="prog-top">
+      <span class="prog-lbl" id="fc-ctr">1 / ${S.pairs.length}</span>
+      <span class="prog-pct" id="fc-pct">0%</span>
+    </div>
+    <div class="prog-track">
+      <div class="prog-fill" id="fc-prog" style="width:0%"></div>
+    </div>`;
+  wrap.appendChild(prog);
+
+  const scene = cel('div', 'fc-scene');
+  const body  = cel('div', 'fc-body');
+  body.id = 'fc-body';
+
+  const front = cel('div', 'fc-face fc-front');
+  front.innerHTML = `
+    <div class="fc-chip q">Question</div>
+    <div class="fc-text" id="fc-q"></div>
+    <div class="fc-hint-line"><span class="blink">&#9670;</span>&nbsp; Tap to reveal answer</div>`;
+
+  const back = cel('div', 'fc-face fc-back');
+  back.innerHTML = `
+    <div class="fc-chip a">Answer</div>
+    <div class="fc-text" id="fc-a"></div>`;
+
+  body.appendChild(front);
+  body.appendChild(back);
+  scene.appendChild(body);
+  scene.addEventListener('click', () => body.classList.toggle('flipped'));
+  wrap.appendChild(scene);
+
+  const nav  = cel('div', 'nav-row');
+  const prev = cel('button', 'nav-btn', '←');
+  prev.id = 'fc-prev'; prev.onclick = prevCard;
+  const ctr  = cel('div', 'nav-ctr'); ctr.id = 'fc-nav';
+  const next = cel('button', 'nav-btn', '→');
+  next.id = 'fc-next'; next.onclick = nextCard;
+  nav.append(prev, ctr, next);
+  wrap.appendChild(nav);
+
+  container.appendChild(wrap);
+  updateCard();
+}
+
+function updateCard() {
+  const p = S.pairs[S.idx], n = S.pairs.length;
+  const pct = Math.round((S.idx + 1) / n * 100);
+  const body = document.getElementById('fc-body');
+  if (!body) return;
+
+  const wasFlipped = body.classList.contains('flipped');
+  if (wasFlipped) body.classList.remove('flipped');
+
+  setTimeout(() => {
+    const q = document.getElementById('fc-q');
+    const a = document.getElementById('fc-a');
+    if (q) q.textContent = p.q;
+    if (a) a.textContent = p.a;
+  }, wasFlipped ? 300 : 0);
+
+  const prog   = document.getElementById('fc-prog');
+  const pctEl  = document.getElementById('fc-pct');
+  const ctr    = document.getElementById('fc-ctr');
+  const navEl  = document.getElementById('fc-nav');
+  const prevBtn= document.getElementById('fc-prev');
+  const nextBtn= document.getElementById('fc-next');
+
+  if (prog)    prog.style.width = pct + '%';
+  if (pctEl)   pctEl.textContent = pct + '%';
+  if (ctr)     ctr.textContent   = `${S.idx + 1} / ${n}`;
+  if (navEl)   navEl.textContent = `${S.idx + 1} / ${n}`;
+  if (prevBtn) prevBtn.disabled  = S.idx === 0;
+  if (nextBtn) nextBtn.disabled  = S.idx === n - 1;
+}
+
+function prevCard() { if (S.idx > 0)                    { S.idx--; updateCard(); } }
+function nextCard() { if (S.idx < S.pairs.length - 1)   { S.idx++; updateCard(); } }
+
+// ─────────────────────────────────────────
+//  QUIZ RENDERER
+// ─────────────────────────────────────────
+function renderQuiz(container, pairs) {
+  const wrap = document.createElement('div');
+  const lang = pairs[0]?.lang || 'en';
+
+  const typeLabel = {
+    en: { definition:'Definition', causal:'Cause & Effect', cloze:'Fill-in', enumeration:'Enumeration', comparison:'Comparison', comprehension:'Comprehension' },
+    ja: { definition:'定義', causal:'因果', cloze:'穴埋め', enumeration:'列挙', comparison:'比較', comprehension:'読解' }
+  }[lang];
+
+  const hdr = cel('div', 'sec-hdr');
+  hdr.innerHTML = '<div class="sec-pill">Knowledge Assessment</div><div class="sec-rule"></div>';
+  wrap.appendChild(hdr);
+
+  pairs.forEach((pair, i) => {
+    const item = cel('div', 'quiz-item');
+    item.style.animationDelay = `${i * 0.055}s`;
+
+    const label = (typeLabel[pair.type] || 'Question');
+    item.innerHTML = `<div class="q-num">Q${i + 1} &nbsp;&middot;&nbsp; ${label}</div>`;
+
+    const qEl = cel('div', 'q-text', pair.q);
+    item.appendChild(qEl);
+
+    const ow = cel('div', 'q-opts');
+    pair.opts.forEach(opt => {
+      const b = cel('button', 'q-opt', opt);
+      b.addEventListener('click', () => checkAns(b, pair, ow, i));
+      ow.appendChild(b);
+    });
+    item.appendChild(ow);
+    wrap.appendChild(item);
+  });
+
+  const area = cel('div', 'submit-area');
+  const sb   = cel('button', 'submit-btn', '&#9658; Submit &amp; Score');
+  sb.innerHTML = '&#9658; Submit &amp; Score';
+  sb.onclick = submitQuiz;
+  area.appendChild(sb);
+  wrap.appendChild(area);
+  container.appendChild(wrap);
+}
+
+function checkAns(btn, pair, ow, idx) {
+  if (S.answered.has(idx)) return;
+  S.answered.add(idx);
+  Array.from(ow.children).forEach(b => { b.disabled = true; });
+  if (btn.textContent === pair.correct) {
+    btn.classList.add('correct');
+    S.score.ok++;
+  } else {
+    btn.classList.add('wrong');
+    S.score.bad++;
+    Array.from(ow.children).forEach(b => { if (b.textContent === pair.correct) b.classList.add('correct'); });
+    if (!S.wrong.find(p => p.q === pair.q)) S.wrong.push(pair);
+  }
+}
+
+function submitQuiz() {
+  const total = S.pairs.length;
+  const ok    = S.score.ok;
+  const bad   = S.score.bad;
+  const skip  = total - S.answered.size;
+  const pct   = Math.round(ok / total * 100);
+  const lang  = S.pairs[0]?.lang || 'en';
+
+  const grades = lang === 'ja'
+    ? [[90,'優秀 — 完璧な理解力です！'],[70,'良好 — しっかり習得できています。'],[50,'普通 — 復習でさらに定着させましょう。'],[0,'要強化 — 基礎から丁寧に見直しましょう。']]
+    : [[90,'Excellent — near-perfect understanding!'],[70,'Good — solid grasp of the material.'],[50,'Fair — some review would help.'],[0,'Needs work — revisit the fundamentals.']];
+  const grade = grades.find(g => pct >= g[0])[1];
+
+  const out = document.getElementById('nx-out');
+  out.innerHTML = '';
+  const card = cel('div', 'sum-card');
+  card.innerHTML = `
+    <div class="sum-ring">
+      <div class="sum-pct">${pct}%</div>
+      <div class="sum-pct-sub">Accuracy</div>
+    </div>
+    <div class="sum-head">Assessment Complete</div>
+    <div class="sum-stats">
+      <div class="sstat"><div class="snum g">${ok}</div><div class="slbl">Correct</div></div>
+      <div class="sstat"><div class="snum r">${bad}</div><div class="slbl">Wrong</div></div>
+      <div class="sstat"><div class="snum m">${skip}</div><div class="slbl">Skipped</div></div>
+    </div>
+    <div class="sum-grade">${grade}</div>`;
+
+  const btns = cel('div', 'sum-btns');
+
+  const ra = cel('button', 'sbtn pri', '&#9658; Retry All');
+  ra.innerHTML = '&#9658; Retry All';
+  ra.onclick = () => {
+    S.score = { ok: 0, bad: 0 };
+    S.wrong = []; S.answered = new Set();
+    out.innerHTML = '';
+    renderQuiz(out, S.pairs);
+    out.scrollIntoView({ behavior: 'smooth' });
+  };
+  btns.appendChild(ra);
+
+  if (S.wrong.length > 0) {
+    const rw = cel('button', 'sbtn');
+    rw.textContent = `↺ Retry Wrong (${S.wrong.length})`;
+    rw.onclick = () => {
+      const newPairs = buildQuizItems(S.wrong.map(p => ({ q: p.q, a: p.correct, type: p.type || 'definition', lang })));
+      S.pairs = newPairs;
+      S.score = { ok: 0, bad: 0 };
+      S.wrong = []; S.answered = new Set();
+      out.innerHTML = '';
+      renderQuiz(out, newPairs);
+      out.scrollIntoView({ behavior: 'smooth' });
+    };
+    btns.appendChild(rw);
+  }
+
+  const bn = cel('button', 'sbtn', '← New Session');
+  bn.onclick = () => { out.innerHTML = ''; window.scrollTo({ top: 0, behavior: 'smooth' }); };
+  btns.appendChild(bn);
+
+  card.appendChild(btns);
+  out.appendChild(card);
+  out.scrollIntoView({ behavior: 'smooth' });
+}
+</script>
+</body>
+</html>
